@@ -1,0 +1,36 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* general */
+body {
+    font-family: "Inter", sans-serif;
+}
+
+/* Navbar */
+.navbar a {
+    text-transform: uppercase;
+}
+
+
+.title-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+}
+
+/* form controls */
+#delete-btn[hidden] { /* Override {display: inline-flex} de la classe button (Bulma) */
+    display: none;
+}
+
+.delete-btn {
+    margin-left: auto;
+
+}
+
+/* message d'erreur de la table d'equipement */
+.aucun-resultat-recherche {
+    text-align: center;
+}
