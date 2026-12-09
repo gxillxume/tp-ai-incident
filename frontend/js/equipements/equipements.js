@@ -10,9 +10,10 @@ let controller; // AbortController, permet d'annuler la requete en cours
 function render(equipements) {
     equipementsListe.innerHTML = '';
     if (equipements.length === 0) {
-        equipementsListe.innerHTML = `<tr><td colspan="7">Aucun résultat</td></tr>`;
+        equipementsListe.innerHTML = `<tr class="aucun-resultat-recherche"><td colspan="7">Aucun résultat</td></tr>`;
         return
     }
+    // passe chaque equipement, va chercher leur data et creer une row avec.
     for (const eq of equipements) {
         const tr = document.createElement('tr');
         const item = [eq.id, eq.nom, eq.type, eq.adresse_ip, eq.os, eq.localisation];
@@ -22,12 +23,13 @@ function render(equipements) {
             td.textContent = value ?? '';
             tr.appendChild(td);
         }
+        // créer le bouton de modification
         const actionTd = document.createElement('td');
         const modifyBtn = document.createElement('button');
         modifyBtn.className = 'button';
         modifyBtn.type = 'button';
         modifyBtn.title = 'Modifier';
-        // image vient de https://remixicon.com (modifier JUSTE path)
+        // image vient de https://remixicon.com/icon/edit-line
         modifyBtn.innerHTML = `
             <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -50,7 +52,7 @@ function render(equipements) {
     }
 }
 
-// fonction getter/load les equipements (fetch l'API) selon le query (recherche)
+// fonction qui load les equipements (fetch l'API) selon le query (recherche)
 async function load(query) {
     controller?.abort(); // annule la requete si elle existe encore
     controller = new AbortController() // creer un nv controller pour CETTE requete

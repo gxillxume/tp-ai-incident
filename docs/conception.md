@@ -30,7 +30,7 @@ Ces routes servent les pages de l'application. Elles ne font pas partie de l'API
 | `PUT` | `/api/incidents/:id` | Met à jour un incident |
 | `DELETE` | `/api/incidents/:id` | Supprime un incident selon la règle de conservation de l'historique |
 
-### Analyses d'incident
+### Analyses d'incident (À revoir je suis pas sur)
 
 | Méthode | URL | Rôle |
 | :--- | :--- | :--- |
@@ -69,7 +69,7 @@ tp-ai-incident/
 |-- .env
 |-- .env.example
 |-- .gitignore
-|-- README.md # Guide d'installation
+|-- README.md # Guide d'installation/start
 |
 |-- db/ # fichiers concernants la base de donnée
 |    |-- README.md # infos pour la bd (dev)
@@ -87,15 +87,15 @@ tp-ai-incident/
 |        |-- analyses.js
 |
 |-- src/ # serveur
-|   |-- server.js # point d'entrée
-|   |-- app.js # configuration Express
+|   |-- server.js # point d'entrée (init db + listen sur port)
+|   |-- app.js # configuration Express (de l'app)
 |   |
 |   |-- routes/ # association URL / méthodes HTTP / contrôleurs
 |   |   |-- equipements.js
 |   |   |-- incidents.js # à ajouter
 |   |   |-- analyses.js # à ajouter
 |   |
-|   |-- controllers/ # logique et requetes SQLite
+|   |-- controllers/ # logique et requetes SQLite (pour les routes)
 |   |    |-- equipementsController.js
 |   |    |-- incidentsController.js # à ajouter
 |   |    |-- analysesController.js # à ajouter

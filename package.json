@@ -2,6 +2,7 @@
   "name": "tp-ai-incident",
   "version": "1.0.0",
   "main": "server.js",
+  "type": "commonjs",
   "scripts": {
     "start": "node src/server.js",
     "dev": "nodemon src/server.js"
@@ -19,6 +20,7 @@
   "homepage": "https://github.com/gxillxume/tp-ai-incident#readme",
   "description": "",
   "dependencies": {
+    "@google/genai": "^3.6.1",
     "better-sqlite3": "^13.1.1",
     "bulma": "^1.0.4",
     "dotenv": "^18.0.10",
@@ -26,6 +28,6 @@
     "knex": "^3.3.0"
   },
   "devDependencies": {
-    "nodemon": "^3.1.14"
+    "nodemon": "^3.1.11"
   }
 }

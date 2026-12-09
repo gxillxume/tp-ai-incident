@@ -12,11 +12,16 @@ npm install
 npx knex migrate:latest
 ```
 ```bash
-# Réinitialiser et créer les données de test
+# créer les données de test
 npx knex seed:run
 ```
 
 La seed doit être exécutée manuellement. Elle réinitialise les équipements existants.
+# Demarrer :
+```bash
+npm start
+```
+
 
 ## Démarrer (dev) :
 ```bash

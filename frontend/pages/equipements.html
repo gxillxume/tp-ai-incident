@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AI Incident Lab</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
+    <link rel="stylesheet" href="/css/style.css">
 
 </head>
 <body>
@@ -24,34 +25,47 @@
                 <a class="navbar-item" href="/incidents">Incidents</a>
             </div>
             <div class="navbar-end">
-                <!--<a class="navbar-item" href="/dashboard">Dashboard</a>-->
+                <a class="navbar-item" href="/dashboard">Dashboard</a>
             </div>
         </div>
     </nav>
 
     <section class="section">
         <div class="container">
-            <h1 class="title">Équipements</h1>
-            <p class="subtitle">Liste des équipements
-                <a class="button link is-success" href="./equipements/nouveau">Ajouter</a>
-            </p>
+            <div class="title-container">
+                <div>
+                    <h1 class="title">Équipements</h1>
+                    <p class="subtitle">Liste des équipements</p>
+                </div>
+                <a class="ajouter button link is-success" href="./equipements/nouveau">Ajouter</a>
+            </div>
             
-            <input class="input" id="search-input" name="q" type="search" placeholder="Rechercher...">
-            <table class="table is-striped is-fullwidth">
-                <thead>
-                    <tr>
-                        <th>ID</th>
-                        <th>Nom</th>
-                        <th>Type</th>
-                        <th>Adresse IP</th>
-                        <th>OS</th>
-                        <th>Localisation</th>
-                        <th></th> <!-- pour les actions -->
-                    </tr>
-                </thead>
-                <tbody id="equipements-list"></tbody>
-                <p id="message" class="message" aria-live="polite" hidden></p>
-            </table>
+            <!-- Barre de recherche -->
+            <div class="field">
+                <div class="control">
+                    <input class="input" id="search-input" name="q" type="search" placeholder="Rechercher...">
+                </div>
+            </div>
+
+            <!-- Table d'équipements -->
+            <div class="table-container">
+                <table class="table is-striped is-fullwidth">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nom</th>
+                            <th>Type</th>
+                            <th>Adresse IP</th>
+                            <th>OS</th>
+                            <th>Localisation</th>
+                            <th></th> <!-- pour le bouton modifier (actions) -->
+                        </tr>
+                    </thead>
+                    <tbody id="equipements-list"></tbody>
+                </table>
+            </div>
+
+            <p id="message" class="message" aria-live="polite" hidden></p>
         </div>
     </section>
     

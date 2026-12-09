@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AI Incident Lab</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
+    <link rel="stylesheet" href="/css/style.css">
 
 </head>
 <body>
@@ -25,28 +26,35 @@
                 <a class="navbar-item" href="/incidents">Incidents</a>
             </div>
             <div class="navbar-end">
-                <!--<a class="navbar-item" href="/dashboard">Dashboard</a>-->
+                <a class="navbar-item" href="/dashboard">Dashboard</a>
             </div>
         </div>
     </nav>
 
+    
     <section class="section">
         <div class="container">
+            <nav class="breadcrumb" aria-label="breadcrumbs">
+                <ul>
+                    <li><a href="/equipements"><- Équipements</a></li>
+                </ul>
+            </nav>
+
             <h2 class="title">Ajouter un équipement</h2>
             <div id="message" class="notification" hidden></div>
             <form id="equipements-form">
 
                 <!-- Nom -->
                 <div class="field">
-                    <label class="label" for="nom">Nom:</label>
+                    <label class="label" for="nom">Nom*</label>
                     <div class="control">
-                        <input class="input" name="nom" type="text" placeholder="Ex: PC-DEV-07" required>
+                        <input class="input" id="nom" name="nom" type="text" placeholder="Ex: PC-DEV-07" required>
                     </div>
                 </div>
 
                 <!-- Type -->
                 <div class="field">
-                    <label class="label">Type d'equipements:</label>
+                    <label class="label" for="type">Type d'equipements*</label>
                     <div class="control">
                         <div class="select is-fullwidth">
                             <select id="type" name="type" required>
@@ -54,41 +62,55 @@
                                 <option value="Serveur">Serveur</option>
                                 <option value="Poste">Poste</option>
                                 <option value="Routeur">Routeur</option>
+                                <option value="Firewall">Firewall</option>
                                 <option value="Switch">Switch</option>
                                 <option value="NAS">NAS</option>
+                                <option value="Imprante">Imprimante</option>
+                                <option value="Autre">Autre</option>
                             </select>
                         </div>
                     </div>
                 </div>
 
-                <!-- Adresse IP -->
-                <div class="field">
-                    <label class="label" for="ip">Adresse IP:</label>
-                    <div class="control">
-                        <input class="input" id="adresse_ip" name="adresse_ip" type="text" placeholder="Ex: 192.168.1.22" required>
+                <!-- Adresse IP + OS -->
+                 <div class="columns">
+                    <div class="column">
+                        <div class="field">
+                            <label class="label" for="ip">Adresse IP*</label>
+                            <div class="control">
+                                <input class="input" id="adresse_ip" name="adresse_ip" type="text" placeholder="Ex: 192.168.1.22" required>
+                            </div>
+                        </div>
                     </div>
-                </div>
+                    <div class="column">
+                        <div class="field">
+                            <label class="label" for="os">Système d'exploitation*</label>
+                            <div class="control">
+                                <input class="input" id="os" name="os" type="text" placeholder="Ex: Ubuntu" required>
+                            </div>
+                        </div>
+                    </div>
+                 </div>
 
                 <!-- OS -->
-                <div class="field">
-                    <label class="label" for="os">Système d'exploitation:</label>
-                    <div class="control">
-                        <input class="input" id="os" name="os" type="text" placeholder="Ex: Ubuntu" required>
-                    </div>
-                </div>
 
                 <!-- Localisation -->
                 <div class="field">
-                    <label class="label" for="localisation">Localisation:</label>
+                    <label class="label" for="localisation">Localisation*</label>
                     <div class="control">
                         <input class="input" name="localisation" type="text" placeholder="Ex: Salle C" required>
                     </div>
                 </div>
 
                 <!-- Actions -->
-                <div class="field">
+                <div class="field is-grouped">
                     <div class="control">
                         <button id="submit-btn" class="button is-success" type="submit">Ajouter</button>
+                    </div>
+                    <div class="control">
+                        <button id="cancel-btn" class="button is-warning" type="button">Réinitialiser</button>
+                    </div>
+                    <div class="control delete-btn">
                         <button id="delete-btn" class="button is-danger" type="button" hidden>Supprimer</button>
                     </div>
                 </div>

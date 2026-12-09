@@ -1,6 +1,6 @@
-// valide le body d'une requete selon les champs requis.
+// valide le body d'une requete selon les champs requis et le retourne.
 
-export function validate(body, fields) {
+function validate(body, fields) {
     const data = {};
     const missing = [];
 
@@ -19,3 +19,5 @@ export function validate(body, fields) {
     }
     return data
 }
+
+module.exports = { validate };
