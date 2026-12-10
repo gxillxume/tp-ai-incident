@@ -1,7 +1,7 @@
 // Toutes logiques et acces a la bd utiliser dans les routes
 const {validate} = require('../utils/validate');
 
-const requiredFields = ['id', 'titre', 'description', 'categorie', 'priorite', 'status', 'localisation'] // champs valide
+const requiredFields = ['id', 'equipement_id','titre', 'description', 'categorie', 'priorite', 'status', 'localisation'] // champs valide
 
 
 

@@ -23,6 +23,9 @@ module.exports = (knex) => {
     app.get('/equipements/:id/modifier', (req, res) => {
         res.sendFile('equipements-form.html', { root: ROOT });
     })
+    app.get('/incidents', (req, res) => {
+        res.sendFile('incidents.html', { root: ROOT });
+    })
 
     // API
     app.use('/api/equipements', require('./routes/equipements')(knex))
