@@ -26,7 +26,8 @@ module.exports = (knex) => {
 
     // API
     app.use('/api/equipements', require('./routes/equipements')(knex))
-    
+    app.use('/api/incidents', require('./routes/incidents')(knex))
+
     // 404
     app.use((req,res) => {
         if (req.path.startsWith('/api')) {

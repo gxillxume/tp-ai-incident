@@ -1,0 +1,86 @@
+// Toutes logiques et acces a la bd utiliser dans les routes
+const {validate} = require('../utils/validate');
+
+const requiredFields = ['id', 'titre', 'description', 'categorie', 'priorite', 'status', 'localisation'] // champs valide
+
+
+
+module.exports = (knex) => {    
+    const list = async (req, res, next) => {
+        try {
+            let incidents = knex('incidents').select('*')
+            res.json(await incidents);
+        } catch (err) {
+            next(err);
+        }
+    };
+
+    const getById = async (req, res, next) => {
+        try {
+            const incident = await knex('incidents')
+                .where({ id: req.params.id })
+                .first();
+
+            if (!incident) {
+                const err = new Error('Incident introuvable');
+                err.status = 404;
+                throw err;
+            }
+            res.json(incident);
+        } catch (err) {
+            next(err);
+        }
+    }
+
+    const create = async (req, res, next) => {
+        try {
+            const eq = validate(req.body, requiredFields);
+            const result = await knex('incidents')
+                .insert(eq)
+                .returning('*');
+
+            res.status(201).json(result[0]);
+        } catch (err) {
+            next(err);
+        }
+    };
+
+    const update = async (req, res, next) => {
+        try {
+            const eq = validate(req.body, requiredFields);
+            const result = await knex('incidents')
+                .where({ id: req.params.id })
+                .update(eq)
+                .returning('*');
+
+            if (result.length === 0) {
+                const error = new Error('Incident introuvable');
+                error.status = 404;
+                throw error;
+            }
+            res.json(result[0]);
+        } catch (err) {
+            next(err);
+        }
+    };
+
+    const remove = async (req, res, next) => {
+        try {
+            const deleted = await knex('incidents')
+                .where({ id: req.params.id })
+                .del();
+
+            if (deleted === 0) {
+                const error = new Error('Incident introuvable');
+                error.status = 404;
+                throw error;
+            }
+
+            res.status(204).send();
+        } catch (err) {
+            next(err);
+        }
+    };
+
+    return { list, getById, create, update, remove};
+}
