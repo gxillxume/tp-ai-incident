@@ -3,6 +3,7 @@ const API = '/api/incidents'
 const dropdowns = document.querySelectorAll(".dropdown");
 const incidentsListe = document.getElementById("incidents-list")
 const message = document.getElementById("message")
+const filters = { priorite: '', status: '' }
 
 dropdowns.forEach((dropdown) => {
     const button = dropdown.querySelector(".dropdown-trigger button");
@@ -17,6 +18,24 @@ dropdowns.forEach((dropdown) => {
 
         dropdown.classList.toggle("is-active", shouldOpen);
         button.setAttribute("aria-expanded", String(shouldOpen));
+    });
+
+    dropdown.querySelectorAll(".dropdown-item").forEach((item) => {
+        item.addEventListener("click", (event) => {
+            event.preventDefault();
+            const filter = dropdown.dataset.filter;
+            const value = item.dataset.filterValue;
+            filters[filter] = value;
+
+            const label = filter === 'priorite' ? 'Priorité' : 'Statut';
+            const emptyLabel = filter === 'priorite' ? 'Toutes' : 'Tous';
+            button.querySelector('span').textContent = `${label}: ${value || emptyLabel}`;
+
+            dropdown.classList.remove("is-active");
+            button.setAttribute("aria-expanded", "false");
+            message.hidden = true;
+            load(filters);
+        });
     });
 });
 
@@ -75,28 +94,33 @@ function render(incidents) {
     }
 }
 
-    async function load(query) {
-        controller?.abort(); // annule la requete si elle existe encore
-        controller = new AbortController() // creer un nv controller pour CETTE requete
-        try {
-            const response = await fetch(
-                `${API}?q=${encodeURIComponent(query)}`,
-                {
-                    signal: controller.signal // add le signal pour abort
-                }
-            );
-            if (!response.ok) {
-                throw new Error(`HTTP ${response.status}`, {cause: response.message});
+async function load(query = {}) {
+    controller?.abort(); // annule la requete si elle existe encore
+    controller = new AbortController() // creer un nv controller pour CETTE requete
+    try {
+        const params = new URLSearchParams(
+            Object.entries(query).filter(([, value]) => value !== '')
+        );
+        const queryString = params.toString();
+        const response = await fetch(
+            `${API}${queryString ? `?${queryString}` : ''}`,
+            {
+                signal: controller.signal // add le signal pour abort
+            }
+        );
+        if (!response.ok) {
+            throw new Error(`HTTP ${response.status}`, {cause: response.message});
 
-            }
-            const result = await response.json();
-            render(result)
-        } catch (err) {
-            if (err.name !== 'AbortError') { // ignore les erreurs de NOTRE abort(), erreur voulu
-                message.textContent = "Chargement des incidents échoué. Réessayez."
-                message.hidden = false
-            }
+        }
+        const result = await response.json();
+        render(result);
+        message.hidden = true;
+    } catch (err) {
+        if (err.name !== 'AbortError') { // ignore les erreurs de NOTRE abort(), erreur voulu
+            message.textContent = "Chargement des incidents échoué. Réessayez."
+            message.hidden = false
         }
     }
+}
 
-load('')
+load()

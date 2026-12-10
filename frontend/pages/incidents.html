@@ -41,30 +41,25 @@
             <!-- Section pour les filtres -->
             <div class="container">
                 <p class="subtitle">Filtres</p>
-                <div class="dropdown" id="ddSeverite">
+                <div class="dropdown" data-filter="priorite">
                     <div class="dropdown-trigger">
-                        <button class="button" type="button" aria-haspopup="true" aria-controls="dropdown-menu-severite" aria-expanded="false">
-                        <span>Sévérité</span>
+                        <button class="button" type="button" aria-haspopup="true" aria-controls="dropdown-menu-priorite" aria-expanded="false">
+                        <span>Priorité</span>
                         <span class="icon is-small">
                             <i class="fas fa-angle-down" aria-hidden="true"></i>
                         </span>
                         </button>
                     </div>
-                    <div class="dropdown-menu" id="dropdown-menu-severite" role="menu">
+                    <div class="dropdown-menu" id="dropdown-menu-priorite" role="menu">
                         <div class="dropdown-content">
-                        <a href="#" class="dropdown-item">
-                            Faible
-                        </a>
-                        <a class="dropdown-item">
-                            Moyenne
-                        </a>
-                        <a href="#" class="dropdown-item">
-                            Élevée
-                        </a>
+                        <a href="#" class="dropdown-item" data-filter-value="">Toutes</a>
+                        <a href="#" class="dropdown-item" data-filter-value="Faible">Faible</a>
+                        <a href="#" class="dropdown-item" data-filter-value="Moyenne">Moyenne</a>
+                        <a href="#" class="dropdown-item" data-filter-value="Élevée">Élevée</a>
                         </div>
                     </div>
                 </div>
-                <div class="dropdown" id="ddStatut">
+                <div class="dropdown" data-filter="status">
                     <div class="dropdown-trigger">
                         <button class="button" type="button" aria-haspopup="true" aria-controls="dropdown-menu-statut" aria-expanded="false">
                         <span>Statut</span>
@@ -75,15 +70,11 @@
                     </div>
                     <div class="dropdown-menu" id="dropdown-menu-statut" role="menu">
                         <div class="dropdown-content">
-                        <a href="#" class="dropdown-item">
-                            Ouvert
-                        </a>
-                        <a class="dropdown-item">
-                            Planifié
-                        </a>
-                        <a href="#" class="dropdown-item">
-                            Résolu
-                        </a>
+                        <a href="#" class="dropdown-item" data-filter-value="">Tous</a>
+                        <a href="#" class="dropdown-item" data-filter-value="Ouvert">Ouvert</a>
+                        <a href="#" class="dropdown-item" data-filter-value="En cours">En cours</a>
+                        <a href="#" class="dropdown-item" data-filter-value="Planifié">Planifié</a>
+                        <a href="#" class="dropdown-item" data-filter-value="Résolu">Résolu</a>
                         </div>
                     </div>
                 </div>

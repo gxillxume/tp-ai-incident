@@ -8,7 +8,13 @@ const requiredFields = ['id', 'equipement_id','titre', 'description', 'categorie
 module.exports = (knex) => {    
     const list = async (req, res, next) => {
         try {
-            let incidents = knex('incidents').select('*')
+            const incidents = knex('incidents').select('*');
+            if (typeof req.query.priorite === 'string' && req.query.priorite) {
+                incidents.where('priorite', req.query.priorite);
+            }
+            if (typeof req.query.status === 'string' && req.query.status) {
+                incidents.where('status', req.query.status);
+            }
             res.json(await incidents);
         } catch (err) {
             next(err);
