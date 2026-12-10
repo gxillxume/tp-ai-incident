@@ -5,11 +5,13 @@ const submitBtn = document.getElementById('submit-btn');
 const deleteBtn = document.getElementById('delete-btn');
 const cancelBtn = document.getElementById('cancel-btn');
 const equipementSelect = document.getElementById('equipement_id');
+const localisationInput = document.getElementById('localisation');
 
 const path = window.location.pathname.split('/');
 const isEditing = path[3] === 'modifier';
 const incidentId = isEditing ? path[2] : null;
 let defaultValues = null;
+const equipementLocalisations = new Map();
 
 function showMessage(text, type = 'danger') {
     message.hidden = false;
@@ -34,8 +36,15 @@ async function loadEquipements() {
         option.value = equipement.id;
         option.textContent = `${equipement.nom} (${equipement.type})`;
         equipementSelect.appendChild(option);
+        equipementLocalisations.set(String(equipement.id), equipement.localisation);
     }
 }
+
+equipementSelect.addEventListener('change', () => {
+    if (!incidentId) {
+        localisationInput.value = equipementLocalisations.get(equipementSelect.value) || '';
+    }
+});
 
 async function loadIncident() {
     const response = await fetch(`/api/incidents/${incidentId}`);
