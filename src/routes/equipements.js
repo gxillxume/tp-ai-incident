@@ -1,6 +1,6 @@
 const equipementsController = require('../controllers/equipementsController.js');
 
-module.exports =  (knex) => {
+module.exports = (knex) => {
     const router = require('express').Router();
     const controller = equipementsController(knex);
 
