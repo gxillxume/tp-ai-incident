@@ -25,6 +25,10 @@ body {
     display: none;
 }
 
+#suggestion-btn[hidden] {
+    display: none;
+}
+
 .delete-btn {
     margin-left: auto;
 

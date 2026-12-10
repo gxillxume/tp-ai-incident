@@ -7,6 +7,7 @@ module.exports = (knex) => {
 
     router.get('/:id', controller.getAnalyse); // GET /api/analyses/:id 
     router.post('/:id/suggestion-ia', controller.suggestionIA); // POST /api/analyses/:id/suggestion-ia
+    router.put('/:id/decision', controller.enregistrerDecision) // PUT /api/analyses/:id/decision
 
     return router
 }
