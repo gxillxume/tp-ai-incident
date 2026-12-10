@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="fr" class="has-navbar-fixed-top">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Incident Lab</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav class="navbar has-shadow is-fixed-top" aria-label="main navigation">
+        <div class="navbar-brand">
+            <a class="navbar-item" href="/">AI Incident Lab</a>
+            <a role="button" class="navbar-burger" data-target="navMenu" aria-label="menu" aria-expanded="false">
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+            </a>
+        </div>
+        <div class="navbar-menu" id="navMenu">
+            <div class="navbar-start">
+                <a class="navbar-item" href="/equipements">Équipements</a>
+                <a class="navbar-item" href="/incidents">Incidents</a>
+            </div>
+            <div class="navbar-end">
+                <a class="navbar-item" href="/dashboard">Dashboard</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="section">
+        <div class="container">
+            <nav class="breadcrumb" aria-label="breadcrumbs">
+                <ul>
+                    <li><a href="/incidents">&larr; Incidents</a></li>
+                </ul>
+            </nav>
+
+            <h2 class="title">Créer un incident</h2>
+            <div id="message" class="notification" aria-live="polite" hidden></div>
+            <form id="incidents-form">
+                <div class="field">
+                    <label class="label" for="titre">Titre*</label>
+                    <div class="control">
+                        <input class="input" id="titre" name="titre" type="text" maxlength="150" required>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label class="label" for="equipement_id">Équipement*</label>
+                    <div class="control">
+                        <div class="select is-fullwidth">
+                            <select id="equipement_id" name="equipement_id" required>
+                                <option value="">Choisissez un équipement</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label class="label" for="description">Description*</label>
+                    <div class="control">
+                        <textarea class="textarea" id="description" name="description" required></textarea>
+                    </div>
+                </div>
+
+                <div class="columns">
+                    <div class="column">
+                        <div class="field">
+                            <label class="label" for="categorie">Catégorie*</label>
+                            <div class="control">
+                                <input class="input" id="categorie" name="categorie" type="text" maxlength="50" required>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="column">
+                        <div class="field">
+                            <label class="label" for="priorite">Priorité*</label>
+                            <div class="control">
+                                <div class="select is-fullwidth">
+                                    <select id="priorite" name="priorite" required>
+                                        <option value="">Choisissez une priorité</option>
+                                        <option value="Faible">Faible</option>
+                                        <option value="Moyenne">Moyenne</option>
+                                        <option value="Élevée">Élevée</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="column">
+                        <div class="field">
+                            <label class="label" for="status">Statut*</label>
+                            <div class="control">
+                                <div class="select is-fullwidth">
+                                    <select id="status" name="status" required>
+                                        <option value="">Choisissez un statut</option>
+                                        <option value="Ouvert">Ouvert</option>
+                                        <option value="En cours">En cours</option>
+                                        <option value="Planifié">Planifié</option>
+                                        <option value="Résolu">Résolu</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label class="label" for="localisation">Localisation*</label>
+                    <div class="control">
+                        <input class="input" id="localisation" name="localisation" type="text" maxlength="100" required>
+                    </div>
+                </div>
+
+                <div class="field is-grouped">
+                    <div class="control">
+                        <button id="submit-btn" class="button is-success" type="submit">Créer</button>
+                    </div>
+                    <div class="control">
+                        <button id="cancel-btn" class="button is-warning" type="button">Réinitialiser</button>
+                    </div>
+                    <div class="control">
+                        <button id="delete-btn" class="button is-danger" type="button" hidden>Supprimer</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <script src="/js/navbar.js"></script>
+    <script src="/js/incidents/form.js"></script>
+</body>
+</html>

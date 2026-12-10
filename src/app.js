@@ -23,10 +23,20 @@ module.exports = (knex) => {
     app.get('/equipements/:id/modifier', (req, res) => {
         res.sendFile('equipements-form.html', { root: ROOT });
     })
+    app.get('/incidents', (req, res) => {
+        res.sendFile('incidents.html', { root: ROOT });
+    })
+    app.get('/incidents/nouveau', (req, res) => {
+        res.sendFile('incidents-form.html', { root: ROOT });
+    })
+    app.get('/incidents/:id/modifier', (req, res) => {
+        res.sendFile('incidents-form.html', { root: ROOT });
+    })
 
     // API
     app.use('/api/equipements', require('./routes/equipements')(knex))
-    
+    app.use('/api/incidents', require('./routes/incidents')(knex))
+
     // 404
     app.use((req,res) => {
         if (req.path.startsWith('/api')) {
