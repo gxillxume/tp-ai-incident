@@ -6,7 +6,7 @@
 exports.up = async function(knex) {
   await knex.schema.createTable('incidents', (table) => {
     table.increments('id').primary();
-    table.foreign.integer('equipement_id').notNullable().references('id').inTable('equipements').onDelete('RESTRICT');
+    table.integer('equipement_id').notNullable().references('id').inTable('equipements').onDelete('RESTRICT');
     table.string('titre', 150).notNullable();
     table.string('description').notNullable();
     table.string('categorie', 50).notNullable();
