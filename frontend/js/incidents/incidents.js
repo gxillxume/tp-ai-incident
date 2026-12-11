@@ -52,13 +52,13 @@ let controller; // AbortController, permet d'annuler la requete en cours
 function render(incidents) {
     incidentsListe.innerHTML = '';
     if (incidents.length === 0) {
-        incidentsListe.innerHTML = `<tr class="aucun-resultat-recherche"><td colspan="9">Aucun résultat</td></tr>`;
+        incidentsListe.innerHTML = `<tr class="aucun-resultat-recherche"><td colspan="10">Aucun résultat</td></tr>`;
         return
     }
     // passe chaque equipement, va chercher leur data et creer une row avec.
     for (const i of incidents) {
         const tr = document.createElement('tr');
-        const item = [i.id, i.equipement_id, i.titre, i.description, i.categorie, i.priorite, i.status, i.localisation];
+        const item = [i.id, i.equipement_id, i.titre, i.description, i.categorie, i.priorite, i.status, i.localisation, i.date];
 
         for (const value of item) {
             const td = document.createElement('td');

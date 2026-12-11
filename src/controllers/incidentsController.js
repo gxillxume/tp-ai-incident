@@ -76,6 +76,16 @@ module.exports = (knex) => {
 
     const remove = async (req, res, next) => {
         try {
+            // verifie qui'il ny a pas d'analyses associees
+            const analyse = await knex('analyses_technicien')
+                .where({id_incident: req.params.id})
+                .first('id');
+            if (analyse) {
+                const error = new Error('Impossible de supprimer un incident qui possède un historique d’analyse.');
+                error.status = 409;
+                throw error;
+            }
+
             const deleted = await knex('incidents')
                 .where({ id: req.params.id })
                 .del();

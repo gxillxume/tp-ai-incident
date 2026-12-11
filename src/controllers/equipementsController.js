@@ -81,6 +81,15 @@ module.exports = (knex) => {
 
     const remove = async (req, res, next) => {
         try {
+            const incident = await knex('incidents')
+                .where({ equipement_id: req.params.id })
+                .first('id');
+
+            if (incident) {
+                const error = new Error('Impossible de supprimer un équipement qui est associé à un incident.');
+                error.status = 409;
+                throw error;
+            }
             const deleted = await knex('equipements')
                 .where({ id: req.params.id })
                 .del();
