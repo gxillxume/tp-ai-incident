@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en" class="has-navbar-fixed-top">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Incident Lab</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
+</head>
+<body>
+    <nav class="navbar has-shadow is-fixed-top" aria-label="main navigation">
+        <div class="navbar-brand">
+            <a class="navbar-item" href="/">AI Incident Lab</a>
+            <a role="button" class="navbar-burger" data-target="navMenu" aria-label="menu" aria-expanded="false">
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+            </a>
+        </div>
+        <div class="navbar-menu" id="navMenu">
+            <div class="navbar-start">
+                <a class="navbar-item" href="/equipements">Équipements</a>
+                <a class="navbar-item" href="/incidents">Incidents</a>
+            </div>
+            <div class="navbar-end">
+                <a class="navbar-item" href="/dashboard">Dashboard</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="section">
+        <div class="container">
+            <div class="title-container">
+                <div>
+                    <h1 class="title">Incidents</h1>
+                    <p class="subtitle">Liste des incidents</p>
+                </div>
+                <a class="ajouter button link is-success" href="./incidents/nouveau">Créer</a>
+            </div>
+            <!-- Section pour les filtres -->
+            <div class="container">
+                <p class="subtitle">Filtres</p>
+                <div class="dropdown" data-filter="priorite">
+                    <div class="dropdown-trigger">
+                        <button class="button" type="button" aria-haspopup="true" aria-controls="dropdown-menu-priorite" aria-expanded="false">
+                        <span>Priorité</span>
+                        <span class="icon is-small">
+                            <i class="fas fa-angle-down" aria-hidden="true"></i>
+                        </span>
+                        </button>
+                    </div>
+                    <div class="dropdown-menu" id="dropdown-menu-priorite" role="menu">
+                        <div class="dropdown-content">
+                        <a href="#" class="dropdown-item" data-filter-value="">Toutes</a>
+                        <a href="#" class="dropdown-item" data-filter-value="Faible">Faible</a>
+                        <a href="#" class="dropdown-item" data-filter-value="Moyenne">Moyenne</a>
+                        <a href="#" class="dropdown-item" data-filter-value="Élevée">Élevée</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="dropdown" data-filter="status">
+                    <div class="dropdown-trigger">
+                        <button class="button" type="button" aria-haspopup="true" aria-controls="dropdown-menu-statut" aria-expanded="false">
+                        <span>Statut</span>
+                        <span class="icon is-small">
+                            <i class="fas fa-angle-down" aria-hidden="true"></i>
+                        </span>
+                        </button>
+                    </div>
+                    <div class="dropdown-menu" id="dropdown-menu-statut" role="menu">
+                        <div class="dropdown-content">
+                        <a href="#" class="dropdown-item" data-filter-value="">Tous</a>
+                        <a href="#" class="dropdown-item" data-filter-value="Ouvert">Ouvert</a>
+                        <a href="#" class="dropdown-item" data-filter-value="En cours">En cours</a>
+                        <a href="#" class="dropdown-item" data-filter-value="Planifié">Planifié</a>
+                        <a href="#" class="dropdown-item" data-filter-value="Résolu">Résolu</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table class="table is-striped is-fullwidth">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Équipement</th>
+                            <th>Titre</th>
+                            <th>Description</th>
+                            <th>Catégorie</th>
+                            <th>Priorité</th>
+                            <th>Statut</th>
+                            <th>Localisation</th>
+                            <th></th> <!-- pour le bouton modifier (actions) -->
+                        </tr>
+                    </thead>
+                    <tbody id="incidents-list"></tbody>
+                </table>
+            </div>
+
+            <p id="message" class="message" aria-live="polite" hidden></p>
+    </section>
+
+    <script src="/js/navbar.js"></script>
+    <script src="/js/incidents/incidents.js"></script>
+
+    
+</body>
+</html>
