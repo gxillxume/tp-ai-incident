@@ -58,7 +58,7 @@ function render(incidents) {
     // passe chaque equipement, va chercher leur data et creer une row avec.
     for (const i of incidents) {
         const tr = document.createElement('tr');
-        const item = [i.id, i.equipement_id, i.titre, i.description, i.categorie, i.priorite, i.status, i.localisation, i.date];
+        const item = [i.id, i.equipement_id, i.titre, i.description, i.categorie, i.priorite, i.status, i.localisation, i.date.slice(0, 16)];
 
         for (const value of item) {
             const td = document.createElement('td');

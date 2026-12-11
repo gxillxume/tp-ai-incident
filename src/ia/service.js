@@ -58,8 +58,8 @@ async function analyserIncident(incident, equipement, choixTechnicien) {
         error.status = 502;
         throw error;
     }
-    if (!CATEGORIES_AUTORISEES.includes(suggestion.categorie) ||
-        !PRIORITES_AUTORISEES.includes(suggestion.priorite) ||
+    if (!CATEGORIES.includes(suggestion.categorie) ||
+        !PRIORITES.includes(suggestion.priorite) ||
         !listeValide(suggestion.causes) ||
         !listeValide(suggestion.verifications) ||
         typeof suggestion.justification !== 'string' ||

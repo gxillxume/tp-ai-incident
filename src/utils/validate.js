@@ -12,6 +12,7 @@ const CATEGORIES = ['Matériel & Périphériques',
 
 const PRIORITES = ['Faible', 'Moyenne', 'Élevée'];
 
+const STATUTS = ['Ouvert', 'En cours', 'Planifié', 'Résolu'];
 // valide le body d'une requete selon les champs requis et le retourne.
 function validate(body, fields) {
     const data = {};
@@ -57,6 +58,18 @@ function validatePriorite(valeur) {
     return priorite;
 }
 
+function validateStatut(valeur) {
+    const statut = typeof valeur === 'string' ? valeur.trim() : '';
+
+    if (!STATUTS.includes(statut)) {
+        const err = new Error('Statut invalide');
+        err.status = 400;
+        throw err;
+    }
+
+    return statut;
+}
 
 
-module.exports = { validate, validateCategorie, validatePriorite, CATEGORIES, PRIORITES };
+
+module.exports = { validate, validateCategorie, validatePriorite, validateStatut, STATUTS, CATEGORIES, PRIORITES };
