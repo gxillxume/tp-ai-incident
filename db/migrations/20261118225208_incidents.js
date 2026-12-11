@@ -13,7 +13,6 @@ exports.up = async function(knex) {
     table.string('priorite', 45).notNullable();
     table.string('status', 50).notNullable();
     table.string('localisation', 100).notNullable();
-    table.integer('equipement_id').notNullable().references('id').inTable('equipements').onDelete('RESTRICT');
   });
 };
 

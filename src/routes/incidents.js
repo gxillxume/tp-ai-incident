@@ -16,9 +16,9 @@ module.exports =  (knex) => {
 
     router.delete('/:id', controller.remove); // DELETE /api/incidents/:id/
   
-    router.post('/:id/analyses', controller.creerAnalyse); // POST /api/incidents/:id/analyses
+    router.post('/:id/analyses', controllerAnalyses.creerAnalyse); // POST /api/incidents/:id/analyses
   
-    router.get('/:id/analyses', controller.getHistorique); // GET /api/incidents/:id/analyses
+    router.get('/:id/analyses', controllerAnalyses.getHistorique); // GET /api/incidents/:id/analyses
 
     return router
 }

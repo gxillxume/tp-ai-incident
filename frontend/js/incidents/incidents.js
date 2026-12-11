@@ -62,13 +62,16 @@ function render(incidents) {
 
         for (const value of item) {
             const td = document.createElement('td');
+            
             td.textContent = value ?? '';
             tr.appendChild(td);
         }
         // créer le bouton de modification
         const actionTd = document.createElement('td');
+        const actionsDiv = document.createElement('div');
+        actionsDiv.className = 'actions';
         const modifyBtn = document.createElement('button');
-        modifyBtn.className = 'button';
+        modifyBtn.className = 'button is-small';
         modifyBtn.type = 'button';
         modifyBtn.title = 'Modifier';
         // image vient de https://remixicon.com/icon/edit-line
@@ -87,7 +90,14 @@ function render(incidents) {
         modifyBtn.addEventListener('click', () => {
             window.location.href = `/incidents/${i.id}/modifier`;
         });
-        actionTd.appendChild(modifyBtn);
+
+        const analysesBtn = document.createElement('a');
+        analysesBtn.className = 'button is-small is-link';
+        analysesBtn.href = `/incidents/${i.id}/analyses`;
+        analysesBtn.textContent = 'Analyses';
+
+        actionsDiv.append(modifyBtn, analysesBtn)
+        actionTd.appendChild(actionsDiv);
 
         tr.appendChild(actionTd);
         incidentsListe.appendChild(tr);
