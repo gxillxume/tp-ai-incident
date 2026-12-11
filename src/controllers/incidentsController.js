@@ -1,5 +1,5 @@
 // Toutes logiques et acces a la bd utiliser dans les routes
-const {validate, validateCategorie, validatePriorite} = require('../utils/validate');
+const {validate, validateCategorie, validateStatut,validatePriorite} = require('../utils/validate');
 
 const requiredFields = ['equipement_id', 'titre', 'description', 'categorie', 'priorite', 'status', 'localisation'] // champs valide
 
@@ -41,6 +41,7 @@ module.exports = (knex) => {
     const create = async (req, res, next) => {
         try {
             const eq = validate(req.body, requiredFields);
+            eq.status = validateStatut(eq.status)
             eq.categorie = validateCategorie(eq.categorie);
             eq.priorite = validatePriorite(eq.priorite);
             const result = await knex('incidents')
@@ -58,6 +59,7 @@ module.exports = (knex) => {
             const eq = validate(req.body, requiredFields);
             eq.categorie = validateCategorie(eq.categorie);
             eq.priorite = validatePriorite(eq.priorite);
+            eq.status = validateStatut(eq.status)
             const result = await knex('incidents')
                 .where({ id: req.params.id })
                 .update(eq)
@@ -76,6 +78,16 @@ module.exports = (knex) => {
 
     const remove = async (req, res, next) => {
         try {
+            // verifie qui'il ny a pas d'analyses associees
+            const analyse = await knex('analyses_technicien')
+                .where({id_incident: req.params.id})
+                .first('id');
+            if (analyse) {
+                const error = new Error('Impossible de supprimer un incident qui possède un historique d’analyse.');
+                error.status = 409;
+                throw error;
+            }
+
             const deleted = await knex('incidents')
                 .where({ id: req.params.id })
                 .del();
