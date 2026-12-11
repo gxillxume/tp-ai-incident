@@ -6,6 +6,8 @@ const deleteBtn = document.getElementById('delete-btn');
 const cancelBtn = document.getElementById('cancel-btn');
 const equipementSelect = document.getElementById('equipement_id');
 const localisationInput = document.getElementById('localisation');
+const notificationsToggle = document.getElementById('notifications-toggle');
+const notificationsKey = 'incident-notifications-enabled'; // cle utiliser pour le storage local si activer
 
 const path = window.location.pathname.split('/');
 const isEditing = path[3] === 'modifier';
@@ -83,6 +85,11 @@ form.addEventListener('submit', async (event) => {
             body: JSON.stringify(data)
         });
         await readResponse(response, 'Impossible d’enregistrer l’incident');
+        if (!incidentId && 'Notification' in window && Notification.permission === 'granted' && localStorage.getItem(notificationsKey) === 'true') {
+            new Notification('Incident créé', {
+                body: `L’incident « ${data.titre} » a été enregistré.`
+            });
+        }
 
         showMessage(incidentId ? 'Incident modifié avec succès' : 'Incident ajouté avec succès', 'success');
         if (incidentId) {
@@ -124,3 +131,33 @@ cancelBtn.addEventListener('click', () => {
     }
 });
 
+if (!('Notification' in window)) {
+    notificationsToggle.disabled = true;
+} else {
+    notificationsToggle.checked = Notification.permission === 'granted' && localStorage.getItem(notificationsKey) === 'true';
+}
+
+notificationsToggle.addEventListener('click', async () => {
+    if (!notificationsToggle.checked) {
+        localStorage.setItem(notificationsKey, 'false');
+        showMessage('Notifications désactivées.', 'warning');
+        return;
+    }
+
+    try {
+        const permission = await Notification.requestPermission();
+
+        if (permission === 'granted') {
+            localStorage.setItem(notificationsKey, 'true');
+            showMessage('Notifications activées.', 'success');
+        } else {
+            notificationsToggle.checked = false;
+            localStorage.setItem(notificationsKey, 'false');
+            showMessage('Permission de notification non accordée.', 'warning');
+        }
+    } catch (error) {
+        notificationsToggle.checked = false;
+        localStorage.setItem(notificationsKey, 'false');
+        showMessage(error.message);
+    }
+})

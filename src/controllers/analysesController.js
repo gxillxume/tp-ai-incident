@@ -1,7 +1,5 @@
 const { analyserIncident } = require("../ia/service");
-
-const PRIORITES_AUTORISEES = new Set(['Faible', 'Moyenne', 'Élevée']);
-const CATEGORIES_AUTORISEES = new Set(['Réseau','Matériel','Logiciel','Sécurité','Autre']);
+const {validateCategorie, validatePriorite} = require("../utils/validate");
 
 module.exports = (knex) => {
     const getAnalyse = async (req, res, next) => {
@@ -66,24 +64,12 @@ module.exports = (knex) => {
         try {
             const idIncident = Number(req.params.id);
             const body = req.body || {};
-            const categorie = body.categorie;
-            const priorite = body.priorite;
+            const categorie = validateCategorie(body.categorie);
+            const priorite = validatePriorite(body.priorite);
             const justification = body.justification;
 
             if (!justification) {
                 const error = new Error('La justification initiale est obligatoire');
-                error.status = 400;
-                throw error;
-            }
-            
-            if (!CATEGORIES_AUTORISEES.has(categorie)) {
-                const error = new Error('Catégorie initiale invalide');
-                error.status = 400;
-                throw error;
-            }
-
-            if (!PRIORITES_AUTORISEES.has(priorite)) {
-                const error = new Error('Priorité initiale invalide');
                 error.status = 400;
                 throw error;
             }
@@ -206,21 +192,9 @@ module.exports = (knex) => {
             const idAnalyse = Number(req.params.id);
             const body = req.body || {};
 
-            const categorieFinale = body.categorie_finale.trim();
-            const prioriteFinale = body.priorite_finale.trim();
+            const categorieFinale = validateCategorie(body.categorie_finale);
+            const prioriteFinale = validatePriorite(body.priorite_finale);
             const justificationFinale = body.justification_finale.trim();
-            
-            if (!CATEGORIES_AUTORISEES.has(categorieFinale)) {
-                const error = new Error('Catégorie finale invalide');
-                error.status = 400;
-                throw error;
-            }
-
-            if (!PRIORITES_AUTORISEES.has(prioriteFinale)) {
-                const error = new Error('Priorité finale invalide');
-                error.status = 400;
-                throw error;
-            }
 
             if (!justificationFinale) {
                 const error = new Error('La justification finale est obligatoire');

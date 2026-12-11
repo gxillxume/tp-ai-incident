@@ -1,5 +1,18 @@
-// valide le body d'une requete selon les champs requis et le retourne.
+const CATEGORIES = ['Matériel & Périphériques',
+    'Impression & Spouleur',
+    'Messagerie & Collaboration',
+    'Client Outlook',
+    'Réseau & Connectivité',
+    'Connectivité locale (Filaire)',
+    'Sécurité & Authentification',
+    'Chiffrement & BitLocker',
+    "Système d'Exploitation & Stabilité",
+    'Windows Update & BSOD'
+];
 
+const PRIORITES = ['Faible', 'Moyenne', 'Élevée'];
+
+// valide le body d'une requete selon les champs requis et le retourne.
 function validate(body, fields) {
     const data = {};
     const missing = [];
@@ -20,4 +33,30 @@ function validate(body, fields) {
     return data
 }
 
-module.exports = { validate };
+function validateCategorie(valeur) {
+    const categorie = typeof valeur === 'string' ? valeur.trim() : '';
+
+    if (!CATEGORIES.includes(categorie)) {
+        const err = new Error('Catégorie invalide');
+        err.status = 400;
+        throw err;
+    }
+
+    return categorie;
+}
+
+function validatePriorite(valeur) {
+    const priorite = typeof valeur === 'string' ? valeur.trim() : '';
+
+    if (!PRIORITES.includes(priorite)) {
+        const err = new Error('Priorité invalide');
+        err.status = 400;
+        throw err;
+    }
+
+    return priorite;
+}
+
+
+
+module.exports = { validate, validateCategorie, validatePriorite, CATEGORIES, PRIORITES };

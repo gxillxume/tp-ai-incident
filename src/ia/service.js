@@ -1,9 +1,8 @@
 // assemble le prompt, le model ai et le format de la reponse
 require('dotenv').config();
 const { GoogleGenAI } = require('@google/genai');
+const { CATEGORIES, PRIORITES } = require('../utils/validate');
 
-const PRIORITES_AUTORISEES = new Set(['Faible', 'Moyenne', 'Élevée']);
-const CATEGORIES_AUTORISEES =new Set(['Réseau','Matériel','Logiciel','Sécurité','Autre'])
 
 function listeValide(liste) {
     return Array.isArray(liste) &&
@@ -20,9 +19,9 @@ async function analyserIncident(incident, equipement, choixTechnicien) {
         Tu es un assistant d'aide au diagnostic IT.
         Retourne uniquement du JSON valide, sans markdown, avec cette structure :
         {
-            "categorie": "Réseau | Matériel | Logiciel | Sécurité | Autre",
+            "categorie": "${CATEGORIES}",
             "causes": ["cause 1", "cause 2", "cause 3"],
-            "priorite": "Faible | Moyenne | Élevée",
+            "priorite": "${PRIORITES}",
             "verifications": ["vérification 1", "vérification 2", "vérification 3"],
             "justification": "Courte explication basée sur les informations fournies."
         }
@@ -59,8 +58,8 @@ async function analyserIncident(incident, equipement, choixTechnicien) {
         error.status = 502;
         throw error;
     }
-    if (!CATEGORIES_AUTORISEES.has(suggestion.categorie) ||
-        !PRIORITES_AUTORISEES.has(suggestion.priorite) ||
+    if (!CATEGORIES_AUTORISEES.includes(suggestion.categorie) ||
+        !PRIORITES_AUTORISEES.includes(suggestion.priorite) ||
         !listeValide(suggestion.causes) ||
         !listeValide(suggestion.verifications) ||
         typeof suggestion.justification !== 'string' ||

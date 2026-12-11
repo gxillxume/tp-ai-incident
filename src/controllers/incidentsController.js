@@ -1,5 +1,5 @@
 // Toutes logiques et acces a la bd utiliser dans les routes
-const {validate} = require('../utils/validate');
+const {validate, validateCategorie, validatePriorite} = require('../utils/validate');
 
 const requiredFields = ['equipement_id', 'titre', 'description', 'categorie', 'priorite', 'status', 'localisation'] // champs valide
 
@@ -41,6 +41,8 @@ module.exports = (knex) => {
     const create = async (req, res, next) => {
         try {
             const eq = validate(req.body, requiredFields);
+            eq.categorie = validateCategorie(eq.categorie);
+            eq.priorite = validatePriorite(eq.priorite);
             const result = await knex('incidents')
                 .insert(eq)
                 .returning('*');
@@ -54,6 +56,8 @@ module.exports = (knex) => {
     const update = async (req, res, next) => {
         try {
             const eq = validate(req.body, requiredFields);
+            eq.categorie = validateCategorie(eq.categorie);
+            eq.priorite = validatePriorite(eq.priorite);
             const result = await knex('incidents')
                 .where({ id: req.params.id })
                 .update(eq)

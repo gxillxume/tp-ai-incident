@@ -36,8 +36,15 @@
                     <li><a href="/incidents">&larr; Incidents</a></li>
                 </ul>
             </nav>
+            <div class="title-container">
+                <h2 class="title">Créer un incident</h2>
+                <label class="checkbox">
+                    <input id="notifications-toggle" type="checkbox">
+                    <span>Notifications</span>
+                </label>
+            </div>
+            
 
-            <h2 class="title">Créer un incident</h2>
             <div id="message" class="notification" aria-live="polite" hidden></div>
             <form id="incidents-form">
                 <div class="field">
@@ -69,8 +76,20 @@
                     <div class="column">
                         <div class="field">
                             <label class="label" for="categorie">Catégorie*</label>
-                            <div class="control">
-                                <input class="input" id="categorie" name="categorie" type="text" maxlength="50" required>
+                            <div class="select">
+                                <select id="categorie" name="categorie" required>
+                                    <option value="">Choisir</option>
+                                    <option>Matériel &amp; Périphériques</option>
+                                    <option>Impression &amp; Spouleur</option>
+                                    <option>Messagerie &amp; Collaboration</option>
+                                    <option>Client Outlook</option>
+                                    <option>Réseau &amp; Connectivité</option>
+                                    <option>Connectivité locale (Filaire)</option>
+                                    <option>Sécurité &amp; Authentification</option>
+                                    <option>Chiffrement &amp; BitLocker</option>
+                                    <option>Système d'Exploitation &amp; Stabilité</option>
+                                    <option>Windows Update &amp; BSOD</option>
+                                </select>
                             </div>
                         </div>
                     </div>
