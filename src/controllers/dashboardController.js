@@ -1,7 +1,7 @@
 module.exports = (knex) => {
     const getStats = async (_req, res, next) => {
         try {
-            const [totalResult, statuses, categories, priorities] = await Promise.all([
+            const [totalResult, statuses, categories, priorities, analysesIA] = await Promise.all([
                 knex('incidents').count({ count: 'id' }).first(),
                 knex('incidents')
                     .select('status')
@@ -16,7 +16,15 @@ module.exports = (knex) => {
                     .select('priorite')
                     .count({ count: 'id' })
                     .groupBy('priorite')
-                    .orderBy('priorite')
+                    .orderBy('priorite'),
+                knex('analyses_ia as ia')
+                    .join('analyses_technicien as technicien', 'ia.id_analyses_technicien', 'technicien.id')
+                    .select(
+                        'ia.categorie_ia',
+                        'ia.priorite_ia',
+                        'technicien.categorie as categorie_technicien',
+                        'technicien.priorite as priorite_technicien'
+                    )
             ]);
 
             const statusCounts = new Map(
@@ -25,6 +33,16 @@ module.exports = (knex) => {
                     Number(row.count)
                 ])
             );
+
+            const accords = analysesIA.reduce((counts, analyse) => {
+                if (analyse.categorie_ia === analyse.categorie_technicien) {
+                    counts.categorie += 1;
+                }
+                if (analyse.priorite_ia === analyse.priorite_technicien) {
+                    counts.priorite += 1;
+                }
+                return counts;
+            }, { categorie: 0, priorite: 0 });
 
             res.json({
                 totalIncidents: Number(totalResult.count),
@@ -44,14 +62,14 @@ module.exports = (knex) => {
                         nombre: Number(row.count)
                     }))
                 },
-                analysesIAEffectuees: null,
+                analysesIAEffectuees: analysesIA.length,
                 accordsTechnicienIA: {
-                    categorie: null,
-                    priorite: null
+                    categorie: accords.categorie,
+                    priorite: accords.priorite
                 },
                 desaccordsTechnicienIA: {
-                    categorie: null,
-                    priorite: null
+                    categorie: analysesIA.length - accords.categorie,
+                    priorite: analysesIA.length - accords.priorite
                 }
             });
         } catch (err) {
