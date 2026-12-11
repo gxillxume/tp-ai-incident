@@ -32,7 +32,9 @@ module.exports = (knex) => {
     app.get('/incidents/:id/modifier', (req, res) => {
         res.sendFile('incidents-form.html', { root: ROOT });
     })
-
+    app.get('/dashboard', (req, res) => {
+        res.sendFile('dashboard.html', { root: ROOT});
+    })
     // historique analyses
     app.get('/incidents/:id/analyses', (req,res) => {
         res.sendFile('analyse-historique.html', { root: ROOT });
