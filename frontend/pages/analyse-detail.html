@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en" class="has-navbar-fixed-top">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analyser un incident</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
+</head>
+<body>
+    <nav class="navbar has-shadow is-fixed-top" aria-label="main navigation">
+        <div class="navbar-brand">
+            <a class="navbar-item" href="/">AI Incident Lab</a>
+            <a role="button" class="navbar-burger" data-target="navMenu" aria-label="menu" aria-expanded="false">
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+            </a>
+        </div>
+        <div class="navbar-menu" id="navMenu">
+            <div class="navbar-start">
+                <a class="navbar-item" href="/equipements">Équipements</a>
+                <a class="navbar-item" href="/incidents">Incidents</a>
+            </div>
+            <div class="navbar-end">
+                <a class="navbar-item" href="/dashboard">Dashboard</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="section">
+        <div class="container">
+            <nav class="breadcrumb" aria-label="breadcrumbs">
+                <ul>
+                    <li><a id="retour-historique"> <- Historique</a></li>
+                </ul>
+            </nav>
+
+            <h1 id="titre-analyse" class="title">Analyse<span id="incident-id"></span></h1>
+            <div id="message" class="notification" hidden></div>
+            <div id="analyse-detail" class="content"></div>
+            
+            <button id="suggestion-btn" class="button is-link" type="button" hidden>Générer avec Gemini</button>
+
+            <form id="decision-form" hidden>
+                <h2 class="title is-4">Décision finale à enregistrer</h2>
+
+                <div class="field">
+                    <label class="label" for="categorie-finale">Catégorie finale</label>
+                    <div class="select is-fullwidth">
+                        <select id="categorie-finale" name="categorie_finale" required>
+                            <option>Réseau</option>
+                            <option>Matériel</option>
+                            <option>Logiciel</option>
+                            <option>Sécurité</option>
+                            <option>Autre</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label class="label" for="priorite-finale">Priorité finale</label>
+                    <div class="select is-fullwidth">
+                        <select id="priorite-finale" name="priorite_finale" required>
+                            <option>Faible</option>
+                            <option>Moyenne</option>
+                            <option>Élevée</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label class="label" for="justification-finale">Justification finale</label>
+                    <textarea id="justification-finale" name="justification_finale"
+                            class="textarea" required></textarea>
+                </div>
+
+                <button class="button is-success" type="submit">Enregistrer la décision</button>
+            </form>
+
+        </div>
+    </section>
+
+    <script src="/js/navbar.js"></script>
+    <script src="/js/analyses/analyse.js"></script>
+</body>
+</html>

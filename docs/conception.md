@@ -55,9 +55,9 @@ Ces routes servent les pages de l'application. Elles ne font pas partie de l'API
 ## Grille de Prioritées :
 | Niveau | Critères | 
 | --- | --- |
-| **BASSE** | • Affecte 1 seul utilisateur ou poste <br> • Aucune pertes de données<br> • Contournement facile <br> • Impact minimale |
+| **FAIBLE** | • Affecte 1 seul utilisateur ou poste <br> • Aucune pertes de données<br> • Contournement facile <br> • Impact minimale |
 | **MOYENNE** | • Touche un service (mail, VPN, DNS)<br> • Impacte plusieurs utilisateurs <br> • Contournement possible mais peu pratique <br>• Risque d'escalade vers **HAUTE**
-| **HAUTE** | • Service critique totalement indisponible (site, bd) <br> • Perte de données <br> • Aucun contournement, nécessite une réponse immédiate |
+| **ÉLEVÉE** | • Service critique totalement indisponible (site, bd) <br> • Perte de données <br> • Aucun contournement, nécessite une réponse immédiate |
 
 
 ## Organisation du code :

@@ -33,10 +33,25 @@ module.exports = (knex) => {
         res.sendFile('incidents-form.html', { root: ROOT });
     })
 
+    // historique analyses
+    app.get('/incidents/:id/analyses', (req,res) => {
+        res.sendFile('analyse-historique.html', { root: ROOT });
+    })
+    // details analyse
+    app.get('/analyses/:id', (req, res) => {
+        res.sendFile('analyse-detail.html', { root: ROOT });
+    });
+    // form analyse
+    app.get('/incidents/:id/analyse', (req, res) => {
+        res.sendFile('analyse-form.html', { root: ROOT });
+    })
+
+
     // API
     app.use('/api/equipements', require('./routes/equipements')(knex))
-    app.use('/api/incidents', require('./routes/incidents')(knex))
-
+    app.use('/api/incidents', require('./routes/incidents')(knex));
+    app.use('/api/analyses', require('./routes/analyses')(knex));
+    
     // 404
     app.use((req,res) => {
         if (req.path.startsWith('/api')) {

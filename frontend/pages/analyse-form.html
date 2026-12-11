@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en" class="has-navbar-fixed-top">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analyser un incident</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
+</head>
+<body>
+    <nav class="navbar has-shadow is-fixed-top" aria-label="main navigation">
+        <div class="navbar-brand">
+            <a class="navbar-item" href="/">AI Incident Lab</a>
+            <a role="button" class="navbar-burger" data-target="navMenu" aria-label="menu" aria-expanded="false">
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+                <span aria-hidden="true"></span>
+            </a>
+        </div>
+        <div class="navbar-menu" id="navMenu">
+            <div class="navbar-start">
+                <a class="navbar-item" href="/equipements">Équipements</a>
+                <a class="navbar-item" href="/incidents">Incidents</a>
+            </div>
+            <div class="navbar-end">
+                <a class="navbar-item" href="/dashboard">Dashboard</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="section">
+        <div class="container">
+            <nav class="breadcrumb" aria-label="breadcrumbs">
+                <ul>
+                    <li><a id="retour-historique"> <- Historique</a></li>
+                </ul>
+            </nav>
+
+            <h1 class="title">Nouvelle analyse de l’incident <span id="incident-id"></span></h1>
+            <div id="message" class="notification" hidden></div>
+
+            <form id="analyse-form">
+                <div class="field">
+                    <label class="label" for="categorie">Catégorie initiale</label>
+                    <div class="select is-fullwidth">
+                        <select id="categorie" name="categorie" required>
+                            <option value="">Choisir</option>
+                            <option>Réseau</option>
+                            <option>Matériel</option>
+                            <option>Logiciel</option>
+                            <option>Sécurité</option>
+                            <option>Autre</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label class="label" for="priorite">Priorité initiale</label>
+                    <div class="select is-fullwidth">
+                        <select id="priorite" name="priorite" required>
+                            <option value="">Choisir</option>
+                            <option>Faible</option>
+                            <option>Moyenne</option>
+                            <option>Élevée</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label class="label" for="justification">Justification</label>
+                    <textarea class="textarea" id="justification" name="justification" required></textarea>
+                </div>
+
+                <button class="button is-primary" type="submit">Enregistrer l’évaluation</button>
+            </form>
+        </div>
+    </section>
+
+    <script src="/js/navbar.js"></script>
+    <script src="/js/analyses/form.js"></script>
+</body>
+</html>
