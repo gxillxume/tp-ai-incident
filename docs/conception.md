@@ -59,6 +59,9 @@ Ces routes servent les pages de l'application. Elles ne font pas partie de l'API
 | **MOYENNE** | • Touche un service (mail, VPN, DNS)<br> • Impacte plusieurs utilisateurs <br> • Contournement possible mais peu pratique <br>• Risque d'escalade vers **HAUTE**
 | **ÉLEVÉE** | • Service critique totalement indisponible (site, bd) <br> • Perte de données <br> • Aucun contournement, nécessite une réponse immédiate |
 
+## Gestion des supressions :
+Si une analyse a été générée, on bloque la supression. L'objectif d'une telle base de données est de conserver une trace des incidents et de pouvoir les consulter, même s'ils sont passés. Il suffira d'utiliser les filtres dans la liste d'incidents pour éviter de voir les incidents déjà résolus.
+
 
 ## Organisation du code :
 ```

@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en" class="has-navbar-fixed-top">
+<html lang="fr" class="has-navbar-fixed-top">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI Incident Lab</title>
+    <title>Tableau de bord | AI Incident Lab</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
     <link rel="stylesheet" href="/css/style.css">
 
@@ -32,13 +32,75 @@
 
     <section class="section">
         <div class="container">
-            <h1 class="title">AI Incident Lab</h1>
-            <p class="subtitle">Bienvenue !</p>
-            
-            <a class="button is-primary" href="/equipements">Voir les équipements</a>
+            <div class="level">
+                <div class="level-left">
+                    <div>
+                        <h1 class="title">Tableau de bord</h1>
+                        <p class="subtitle">Vue d’ensemble des incidents et des analyses</p>
+                    </div>
+                </div>
+                <div class="level-right">
+                    <button id="refresh-dashboard" class="button is-primary" type="button">Actualiser</button>
+                </div>
+            </div>
+
+            <p id="dashboard-message" class="notification is-info is-light" role="status" aria-live="polite">
+                Chargement des données…
+            </p>
+
+            <div id="dashboard-content" class="is-hidden">
+                <div class="columns is-multiline">
+                    <div class="column is-half-tablet is-one-quarter-desktop">
+                        <div class="box">
+                            <p class="heading">Incidents au total</p>
+                            <p id="total-incidents" class="title is-3"></p>
+                        </div>
+                    </div>
+                    <div class="column is-half-tablet is-one-quarter-desktop">
+                        <div class="box">
+                            <p class="heading">Analyses IA effectuées</p>
+                            <p id="total-analyses" class="title is-3"></p>
+                        </div>
+                    </div>
+                    <div class="column is-half-tablet is-one-quarter-desktop">
+                        <div class="box">
+                            <p class="heading">Accords sur la catégorie</p>
+                            <p id="category-agreements" class="title is-3"></p>
+                        </div>
+                    </div>
+                    <div class="column is-half-tablet is-one-quarter-desktop">
+                        <div class="box">
+                            <p class="heading">Accords sur la priorité</p>
+                            <p id="priority-agreements" class="title is-3"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="columns is-multiline">
+                    <div class="column is-12">
+                        <div class="box">
+                            <h2 id="status-chart-title" class="title is-4">Incidents par statut de résolution</h2>
+                            <div id="status-chart" role="group" aria-labelledby="status-chart-title"></div>
+                        </div>
+                    </div>
+                    <div class="column is-half">
+                        <div class="box">
+                            <h2 class="title is-4">Incidents par catégorie</h2>
+                            <div id="category-chart"></div>
+                        </div>
+                    </div>
+                    <div class="column is-half">
+                        <div class="box">
+                            <h2 class="title is-4">Incidents par priorité</h2>
+                            <div id="priority-chart"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
     </section>
 
     <script src="/js/navbar.js"></script>
+    <script src="/js/dashboard.js"></script>
 </body>
 </html>
